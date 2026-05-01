@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haider Riaz Khan - CV</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+
+/* VARIABLES (LIGHT MODE) */
+:root {
+    --bg: linear-gradient(135deg, #1f4037, #99f2c8);
+    --text: #fff;
+    --card: rgba(255,255,255,0.1);
+    --accent: #00f7ff;
+}
+
+/* DARK MODE */
+body.dark {
+    --bg: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    --text: #f1f1f1;
+    --card: rgba(255,255,255,0.08);
+    --accent: #ffcc00;
+}
+
+/* BODY */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:scale(0.98);}
+    to {opacity:1; transform:scale(1);}
+}
+
+/* PARTICLES */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+/* LAYOUT */
+.wrapper {
+    display: flex;
+    position: relative;
+    z-index: 2;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 220px;
+    padding: 20px;
+}
+
+nav a {
+    display: block;
+    margin: 10px 0;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+/* MAIN CONTAINER */
+.container {
+    flex: 1;
+    margin: 30px;
+    padding: 30px;
+    border-radius: 20px;
+    background: var(--card);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {transform:translateY(0);}
+    50% {transform:translateY(-10px);}
+    100% {transform:translateY(0);}
+}
+
+/* BUTTONS */
+.btn {
+    display: inline-block;
+    padding: 10px 14px;
+    margin: 8px 5px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.2);
+    color: var(--text);
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--accent);
+}
+
+/* SECTIONS */
+.section {
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.08);
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.6s;
+}
+
+.section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .wrapper {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+    }
+}
+
+/* PRINT CLEAN VIEW */
+@media print {
+    .sidebar {
+        display: none;
+    }
+    body {
+        background: white;
+        color: black;
+    }
+    .container {
+        box-shadow: none;
+        background: white;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="wrapper">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>Menu</h2>
+
+    <nav>
+        <a href="#contact">Contact</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+    </nav>
+
+    <button class="btn" onclick="toggleTheme()">🌙 Theme</button>
+    <button class="btn" onclick="downloadPDF()">📄 Download PDF</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container" id="cv">
+
+<h1>Haider Riaz Khan</h1>
+
+<div id="contact" class="section">
+<h2>Contact</h2>
+<p>📞 +92-3437468719</p>
+<p>📧 Haiderriaz582@gmail.com</p>
+<p>📍 Peshawar Pakistan</p>
+<p>📧 https://www.linkedin.com/in/-haider/</p>
+</div>
+
+<div class="section">
+<h2>Profile</h2>
+<p>
+    Motivated BBA Marketing student with strong knowledge of
+    consumer behavior digital marketing, and market research.
+    Skilled in graphic design, social media and content creation.
+    Familiar with analyzing market trends and understanding
+    customer needs to support effective marketing strategies.
+    Strong communicator and team player with a proactive attitude
+    and eagerness to learn. Seeking an internship entry level
+    opportunity to apply and enhance my skills 
+</p>
+
+</div>
+<div class="section">
+    <h2>Objectives</h2>
+    <p>
+        To secure an internship or entry level position in marketing where
+        I can  enhance my digital and analytical skills, and contribute to
+        effective brand building strategies
+    </p>
+
+</div>
+
+
+<div id="education" class="section">
+<H2>Education</H2>
+<ol>
+        <li>Institute of management sciences peshawar</li>
+        <ul>
+            <li>Specializtion in Marketing</li>
+            <li>CGPA : 3.2</li>
+            <li>2022-2026</li>
+        </ul>
+        <li>Hadaf group of colleges peshawar</li>
+        <ul>
+            <li>Passed with grade A</li>
+            <li>2019-2021</li>
+        </ul>
+        <li>Roots Millenium Schools peshawar</li>
+        <ul>
+            <li>Olevels IGCSE</li>
+            <li>ompleted in 2019</li>
+        </ul>
+</ol>
+</div>
+
+<div id="skills" class="section">
+<h2>Hard Skills</h2>
+<ul>
+<li>MS Excel</li>
+<li>Ms word</li>
+<li>HTML CSS coding Basic</li>
+<li>SPSS basic level</li>
+<li>Canva graphic designing professional level</li>
+</ul>
+</div>
+<div id="skills" class="section">
+    <h2>Soft skills</h2>
+    <ul>
+    <li>Problem solving skills</li>
+    <li>Communication</li>
+    <li>Critical thinking</li>
+    <li>Teamwork</li>
+    <li>Leadership</li>
+    </ul>
+    </div>
+    <div id="skills" class="section">
+        <h2>Languages</h2>
+        <ul>
+            <li>English</li>
+            <li>Urdu</li>
+            <li>Chinese(basic level)</li>
+        </ul>
+    </div>
+
+<div id="projects" class="section">
+<h2>Projects & Activities</h2>
+<ul>
+<li>Digital Youth Summit 2021</li>
+<li>Business Fest 2024</li>
+<li>Zindigi Prize Runner-Up</li>
+<li>Young Peace Corps 2025</li>
+<li>Job fair Imsciences organizing team</li>
+<li>HTMl and CSs certification-Udemy</li>
+</ul>
+<p>Through participation in Digital Youth Summit 2021 Business Fest 2024 Zindigi Prize Runner Up Young Peace Corps 2025 Job Fair IMSciences organizing team and HTML and CSS certification from Udemy I gained practical experience in teamwork communication and event management moreover it helped me in understanding how to work in real environments where planning coordination and quick decision making are important. These experiences also improved my confidence in presenting ideas,working with different people
+
+    helped me develop entrepreneurship skills digital skills and basic web development. Overall these activities helped me grow professionally and personally and prepared me for future internship and career opportunities..</p>
+</div>
+<div id="projects" class="section">
+    <h2>Professional Reference</h2>
+  
+     <h3>Muhammad Zeeshan Khattak</h3>  
+         <ul>
+        <li>Coordinator Lincoln Corner</li>
+        <li>zeeshan.Khattak@imsciences.edu.pk</li>
+        <li>Institute Of Management Sciences
+            Peshawar</li>
+
+    </ul>
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* THEME TOGGLE */
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+}
+
+/* PDF DOWNLOAD */
+function downloadPDF() {
+    html2pdf().from(document.getElementById("cv")).save("CV.pdf");
+}
+
+/* SCROLL ANIMATION */
+const sections = document.querySelectorAll('.section');
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add('show');
+        }
+    });
+},{threshold:0.2});
+
+sections.forEach(s => observer.observe(s));
+
+/* PARTICLES */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<70;i++){
+    particles.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*2,
+        dx: Math.random()-0.5,
+        dy: Math.random()-0.5
+    });
+}
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(p=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle = "rgba(255,255,255,0.5)";
+        ctx.fill();
+
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if(p.x<0||p.x>canvas.width)p.dx*=-1;
+        if(p.y<0||p.y>canvas.height)p.dy*=-1;
+    });
+
+    requestAnimationFrame(draw);
+}
+draw();
+
+</script>
+
+</body>
+</html>
